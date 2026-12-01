@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme {
   --color-black-50: #f6f6f6;
@@ -43,13 +43,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply rounded-full bg-black-900 transition hover:bg-black-800;
+  @apply bg-black-900 hover:bg-black-800 rounded-full transition;
 }
 
 .vinyl::after {
-  @apply absolute -bottom-2 left-0 z-0 h-24 w-24 animate-spin-slow rounded-full opacity-40 blur-lg;
+  @apply animate-spin-slow absolute -bottom-2 left-0 z-0 h-24 w-24 rounded-full opacity-40 blur-lg;
   content: "";
-  background-image: linear-gradient(
+  background-image:
+    linear-gradient(
       26.62deg,
       rgba(249, 124, 89, 0.8) 20.64%,
       rgba(249, 124, 89, 0) 49.82%
@@ -90,4 +91,147 @@
     hsla(0, 0%, 2%, 0.013) 93.8%,
     hsla(0, 0%, 2%, 0) 100%
   );
+}
+
+/* bg mesh gradient */
+
+.mesh-bg {
+  position: absolute;
+  width: 100%;
+  max-width: 1512px;
+  aspect-ratio: 1512 / 550;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  background-image:
+    radial-gradient(
+      ellipse 12.2% 85.56% at 56.54% -50.2%,
+      rgba(255 109 21 / 0.148) 0%,
+      rgba(255 109 21 / 0.134) 8.7%,
+      rgba(255 109 21 / 0.119) 17.3%,
+      rgba(255 109 21 / 0.105) 26%,
+      rgba(255 109 21 / 0.09) 34.6%,
+      rgba(255 109 21 / 0.074) 43.3%,
+      rgba(255 109 21 / 0.058) 51.9%,
+      rgba(255 109 21 / 0.041) 60.6%,
+      rgba(255 109 21 / 0.023) 69.3%,
+      rgba(255 109 21 / 0) 77.9%
+    ),
+    radial-gradient(
+      ellipse 25.2% 60.1% at 72.53% -3.45%,
+      rgba(250 211 17 / 0.129) 0%,
+      rgba(250 211 17 / 0.105) 11.1%,
+      rgba(250 211 17 / 0.083) 22.2%,
+      rgba(250 211 17 / 0.063) 33.3%,
+      rgba(250 211 17 / 0.046) 44.4%,
+      rgba(250 211 17 / 0.031) 55.4%,
+      rgba(250 211 17 / 0.018) 66.5%,
+      rgba(250 211 17 / 0.009) 77.6%,
+      rgba(250 211 17 / 0.003) 88.7%,
+      rgba(250 211 17 / 0) 99.8%
+    ),
+    radial-gradient(
+      ellipse 26.52% 57.65% at 63.06% 4.1%,
+      rgba(255 95 13 / 0.211) 0%,
+      rgba(255 95 13 / 0.178) 9.1%,
+      rgba(255 95 13 / 0.147) 18.3%,
+      rgba(255 95 13 / 0.118) 27.4%,
+      rgba(255 95 13 / 0.091) 36.5%,
+      rgba(255 95 13 / 0.066) 45.6%,
+      rgba(255 95 13 / 0.044) 54.8%,
+      rgba(255 95 13 / 0.025) 63.9%,
+      rgba(255 95 13 / 0.009) 73%,
+      rgba(255 95 13 / 0) 82.1%
+    ),
+    radial-gradient(
+      ellipse 32.35% 53.4% at 56.37% 17.2%,
+      rgba(251 92 48 / 0.15) 0%,
+      rgba(251 92 48 / 0.122) 11.8%,
+      rgba(251 92 48 / 0.096) 23.5%,
+      rgba(251 92 48 / 0.073) 35.3%,
+      rgba(251 92 48 / 0.053) 47%,
+      rgba(251 92 48 / 0.035) 58.8%,
+      rgba(251 92 48 / 0.021) 70.6%,
+      rgba(251 92 48 / 0.01) 82.3%,
+      rgba(251 92 48 / 0.003) 94.1%,
+      rgba(251 92 48 / 0) 105.8%
+    ),
+    radial-gradient(
+      ellipse 29.96% 49.15% at 46.07% 21.82%,
+      rgba(197 62 98 / 0.154) 0%,
+      rgba(197 62 98 / 0.128) 11.7%,
+      rgba(197 62 98 / 0.104) 23.3%,
+      rgba(197 62 98 / 0.082) 35%,
+      rgba(197 62 98 / 0.062) 46.6%,
+      rgba(197 62 98 / 0.044) 58.3%,
+      rgba(197 62 98 / 0.028) 69.9%,
+      rgba(197 62 98 / 0.015) 81.6%,
+      rgba(197 62 98 / 0.005) 93.2%,
+      rgba(197 62 98 / 0) 104.9%
+    ),
+    radial-gradient(
+      ellipse 27.68% 60.73% at 49.04% -2.83%,
+      rgba(192 102 96 / 0.331) 0%,
+      rgba(192 102 96 / 0.281) 10.8%,
+      rgba(192 102 96 / 0.233) 21.7%,
+      rgba(192 102 96 / 0.187) 32.5%,
+      rgba(192 102 96 / 0.145) 43.4%,
+      rgba(192 102 96 / 0.106) 54.2%,
+      rgba(192 102 96 / 0.07) 65.1%,
+      rgba(192 102 96 / 0.04) 75.9%,
+      rgba(192 102 96 / 0.015) 86.8%,
+      rgba(192 102 96 / 0) 97.6%
+    ),
+    radial-gradient(
+      ellipse 30.27% 38.95% at 41.34% 10.06%,
+      rgba(68 85 224 / 0.174) 0%,
+      rgba(68 85 224 / 0.143) 10.4%,
+      rgba(68 85 224 / 0.115) 20.9%,
+      rgba(68 85 224 / 0.089) 31.3%,
+      rgba(68 85 224 / 0.066) 41.7%,
+      rgba(68 85 224 / 0.045) 52.1%,
+      rgba(68 85 224 / 0.028) 62.6%,
+      rgba(68 85 224 / 0.014) 73%,
+      rgba(68 85 224 / 0.005) 83.4%,
+      rgba(68 85 224 / 0) 93.8%
+    ),
+    radial-gradient(
+      ellipse 26.2% 74.94% at 35.14% -27.49%,
+      rgba(68 87 230 / 0.309) 0%,
+      rgba(68 87 230 / 0.26) 13%,
+      rgba(68 87 230 / 0.214) 25.9%,
+      rgba(68 87 230 / 0.171) 38.9%,
+      rgba(68 87 230 / 0.131) 51.9%,
+      rgba(68 87 230 / 0.094) 64.8%,
+      rgba(68 87 230 / 0.062) 77.8%,
+      rgba(68 87 230 / 0.034) 90.8%,
+      rgba(68 87 230 / 0.012) 103.7%,
+      rgba(68 87 230 / 0) 116.7%
+    ),
+    radial-gradient(
+      ellipse 23.56% 49.98% at 24.13% 11.27%,
+      rgba(62 117 234 / 0.092) 0%,
+      rgba(62 117 234 / 0.078) 10.9%,
+      rgba(62 117 234 / 0.065) 21.9%,
+      rgba(62 117 234 / 0.053) 32.8%,
+      rgba(62 117 234 / 0.041) 43.8%,
+      rgba(62 117 234 / 0.03) 54.7%,
+      rgba(62 117 234 / 0.021) 65.7%,
+      rgba(62 117 234 / 0.012) 76.6%,
+      rgba(62 117 234 / 0.005) 87.5%,
+      rgba(62 117 234 / 0) 98.5%
+    );
+}
+
+@media (max-width: 1000px) {
+  body {
+    overflow-x: clip;
+  }
+
+  .mesh-bg {
+    width: 180%;
+    max-width: none;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }

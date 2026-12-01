@@ -1,0 +1,13 @@
+"use client";
+
+import Snowfall from "react-snowfall";
+
+export default function Snow() {
+  const itsTime = new Date().getMonth() === 11;
+  if (!itsTime) return null;
+  return (
+    <div className="fixed inset-0 -z-10">
+      <Snowfall color="#607d8b" snowflakeCount={200} />
+    </div>
+  );
+}

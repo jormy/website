@@ -11,6 +11,7 @@
     "@vercel/edge-config": "^1.4.3",
     "clsx": "^2.1.1",
     "cmdk": "^1.0.0",
+    "colorthief": "^3.5.0",
     "embla-carousel-autoplay": "^8.2.1",
     "embla-carousel-react": "^8.2.1",
     "framer-motion": "^11.18.2",
@@ -25,6 +26,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
+    "@types/colorthief": "^2.6.1",
     "@types/node": "^24.x",
     "@types/react": "19.2.16",
     "@types/react-dom": "19.2.3",

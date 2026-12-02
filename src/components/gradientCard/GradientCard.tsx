@@ -6,10 +6,12 @@ export default function GradientCard({
   children,
   className,
   contentClassName,
+  style,
 }: {
   children?: React.ReactNode;
   className?: string;
   contentClassName?: string;
+  style?: React.CSSProperties;
 }) {
   const cardRef = useRef<HTMLDivElement | null>(null);
 
@@ -50,9 +52,10 @@ export default function GradientCard({
         <div
           className={clsx(
             styles["card-content"],
-            "bg-black-950/95 min-w-0 rounded-[inherit] px-4 py-3",
+            "bg-black-950/95 relative isolate min-w-0 rounded-[inherit] px-4 py-3",
             contentClassName,
           )}
+          style={style}
         >
           {children}
         </div>

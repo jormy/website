@@ -4,6 +4,7 @@ import clsx from "clsx";
 import { useEffect, useState } from "react";
 import { FaSpotify } from "react-icons/fa";
 import GradientCard from "../../gradientCard/GradientCard";
+import { extractColor, darkenColor } from "@/utils/albumColor";
 
 type Track = {
   title: string;
@@ -20,6 +21,7 @@ export default function NowPlaying() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [isLastPlayed, setIsLastPlayed] = useState(false);
+  const [albumColor, setAlbumColor] = useState<string | null>(null);
 
   const fetchSpotifyData = async () => {
     try {
@@ -68,8 +70,31 @@ export default function NowPlaying() {
     return () => clearInterval(interval);
   }, [isLastPlayed]);
 
+  useEffect(() => {
+    if (!spotifyData?.albumCover) {
+      setAlbumColor(null);
+      return;
+    }
+
+    extractColor(spotifyData.albumCover)
+      .then(setAlbumColor)
+      .catch((error) => {
+        console.error("Album colour extraction failed:", error);
+        setAlbumColor(null);
+      });
+  }, [spotifyData?.albumCover]);
+
+  const cardColor = albumColor ? darkenColor(albumColor, 0.25) : "#0a0a0a";
+
   return (
-    <GradientCard contentClassName="flex w-full flex-1 flex-col">
+    <GradientCard
+      contentClassName="flex w-full flex-1 flex-col transition-colors duration-300 hover:bg-[var(--album-color)]"
+      style={
+        {
+          "--album-color": `color-mix(in srgb, ${cardColor} 75%, transparent)`,
+        } as React.CSSProperties
+      }
+    >
       <h2 className="text-black-100 mb-4 flex items-center gap-2 text-base">
         <FaSpotify />
         Spotify

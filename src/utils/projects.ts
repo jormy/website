@@ -50,6 +50,13 @@ export const projects: Record<Category, Project[]> = {
 
   cad: [
     {
+      name: "Kumiko Clock",
+      descr:
+        "A desk clock inspired by the traditional Japanese woodworking art of Kumiko, designed for Bambu Lab's Clock Components Kit.",
+      link: "https://makerworld.com/en/models/3623808",
+      img: "/images/projects/cad/kumiko-clock.png",
+    },
+    {
       name: "Wave • Parametric Device Stand",
       descr:
         "A updated version of my wave laptop stand from last year, with full parameterization & a few other upgrades.",

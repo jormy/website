@@ -69,33 +69,33 @@ export default function NowPlaying() {
   }, [isLastPlayed]);
 
   return (
-    <GradientCard>
-      <h2 className="mb-4 flex items-center gap-2 text-base text-black-100">
+    <GradientCard contentClassName="flex w-full flex-1 flex-col">
+      <h2 className="text-black-100 mb-4 flex items-center gap-2 text-base">
         <FaSpotify />
         Spotify
         <span className="text-black-300">
           - {isLastPlayed ? "Last Played" : "Currently Playing"}
         </span>
       </h2>
-      <div className="mb-3 ml-3">
+      <div className="mb-3 ml-3 flex flex-1 items-center">
         {spotifyData ? (
           <div className="flex items-center">
             <div className="vinyl relative">
               <div
                 className={clsx([
                   isLastPlayed ? `animate-none` : `animate-spin-slow`,
-                  `relative z-10 flex size-24 shrink-0 items-center justify-center rounded-full border-2 border-black-900/50 bg-[radial-gradient(circle,#000_48%,#2e2e2e_50%,#000_52%)]`,
+                  `border-black-900/50 relative z-10 flex size-24 shrink-0 items-center justify-center rounded-full border-2 bg-[radial-gradient(circle,#000_48%,#2e2e2e_50%,#000_52%)]`,
                 ])}
               >
                 <img
                   src={spotifyData.albumCover}
                   alt={`${spotifyData.album} album art`}
-                  className="size-12 rounded-full border border-black-900/50"
+                  className="border-black-900/50 size-12 rounded-full border"
                 />
               </div>
             </div>
             <div className="ml-3">
-              <h3 className="text-lg font-semibold text-black-200">
+              <h3 className="text-black-200 text-lg font-semibold">
                 <a className="line-clamp-1" href={spotifyData.songUrl || "#"}>
                   {spotifyData.title}
                 </a>

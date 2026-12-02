@@ -4,8 +4,12 @@ import React, { useEffect, useRef } from "react";
 
 export default function GradientCard({
   children,
+  className,
+  contentClassName,
 }: {
   children?: React.ReactNode;
+  className?: string;
+  contentClassName?: string;
 }) {
   const cardRef = useRef<HTMLDivElement | null>(null);
 
@@ -38,14 +42,16 @@ export default function GradientCard({
         ref={cardRef}
         className={clsx(
           styles["card"],
-          "flex h-full min-w-0 items-center justify-center rounded-lg bg-linear-to-b from-black-800/70 to-black-900/30 text-black-300 backdrop-blur-xs",
+          "from-black-800/70 to-black-900/30 text-black-300 flex h-full min-w-0 items-center justify-center rounded-lg bg-linear-to-b backdrop-blur-xs",
+          className,
         )}
       >
         <div className={styles["card-border"]}></div>
         <div
           className={clsx(
             styles["card-content"],
-            "min-w-0 rounded-[inherit] bg-black-950/95 px-4 py-3",
+            "bg-black-950/95 min-w-0 rounded-[inherit] px-4 py-3",
+            contentClassName,
           )}
         >
           {children}

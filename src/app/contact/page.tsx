@@ -48,7 +48,7 @@ function Contact() {
               icon={<IoMail className="mr-2 inline-block text-2xl" />}
               href="mailto:madebyjorm@gmail.com"
             >
-              madebyjorm@gmail.com
+              hello@jorm.lol
             </ContactLink>
             <ContactLink
               icon={<FaDiscord className="mr-2 inline-block text-2xl" />}
